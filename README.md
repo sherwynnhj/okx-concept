@@ -2,7 +2,7 @@
 
 An independent, self-initiated design concept exploring a Singapore-first OKX brand and onboarding experience. Hand-built in HTML, CSS, and Three.js.
 
-**🔗 Live:** https://YOUR-USERNAME.github.io/okx-concept/
+**🔗 Live:** https://sherwynnhj.github.io/okx-concept/
 
 > ⚠️ **Unofficial concept.** This is portfolio work. It is **not affiliated with, authorized by, or endorsed by OKX.** "OKX" and the OKX logo are trademarks of their respective owner; the wordmark used here is a neutral placeholder. This is a product and marketing exploration, **not a logo redesign or rebrand proposal** (OKX's brand identity is untouched). Reserve figures and any regulatory references are illustrative placeholders, not real data.
 
