@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKX Singapore · Social Campaign Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --neon:#BBFF2C;          /* accent, used sparingly */
+    --ink:#000000;
+    --panel:#0b0c0d;
+    --panel-2:#121315;
+    --line:rgba(255,255,255,.12);
+    --line-soft:rgba(255,255,255,.07);
+    --white:#ffffff;
+    --grey:#8b8d8a;
+    --grey-2:#5d5f5d;
+    --display:"Archivo",system-ui,sans-serif;
+    --mono:"Space Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#050505;color:#fff;font-family:var(--display);-webkit-font-smoothing:antialiased;padding:64px 24px 80px}
+
+  /* ---- board header ---- */
+  .board-head{max-width:1140px;margin:0 auto 34px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .board-head .l .kick{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--neon);margin-bottom:12px}
+  .board-head h1{font-weight:800;font-size:clamp(26px,4vw,42px);letter-spacing:-.02em;line-height:1.04}
+  .board-head .r{font-family:var(--mono);font-size:12px;color:var(--grey);text-align:right;line-height:1.8}
+  .board-head .r b{color:#fff}
+
+  /* ---- the 3x3 grid ---- */
+  .grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}.board-head .r{display:none}}
+
+  /* ---- a post (Instagram 4:5) ---- */
+  .post{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--ink);
+    border:1px solid var(--line-soft);display:flex;flex-direction:column;justify-content:space-between;
+    padding:26px;isolation:isolate}
+  .post *{position:relative;z-index:2}
+  .post .bg{position:absolute;inset:0;z-index:0}
+  .post .grain{position:absolute;inset:0;z-index:1;opacity:.5;pointer-events:none;mix-blend-mode:overlay;
+    background-image:radial-gradient(rgba(255,255,255,.5) .5px,transparent .5px);background-size:3px 3px}
+
+  /* shared post bits */
+  .brandrow{display:flex;align-items:center;justify-content:space-between}
+  .blogo{height:15px;width:auto;opacity:.95}
+  .blogo.txt{font-weight:900;font-size:16px;letter-spacing:.02em}
+  .handle{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--grey)}
+  .ticks{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey-2);display:flex;gap:8px;align-items:center}
+  .ticks .dot{color:var(--neon)}
+
+  .headline{font-weight:800;letter-spacing:-.02em;line-height:1.02}
+  .h-xl{font-size:clamp(26px,3.4vw,40px)}
+  .h-lg{font-size:clamp(22px,2.9vw,32px)}
+  .h-md{font-size:clamp(19px,2.4vw,26px)}
+  .hl{color:var(--neon)}
+  .sub{color:var(--grey);font-size:12.5px;line-height:1.5;margin-top:12px;max-width:30ch}
+
+  /* neon arrow CTA, the main recurring green accent */
+  .arrow{width:34px;height:34px;border-radius:50%;background:var(--neon);color:#0a1200;display:inline-flex;
+    align-items:center;justify-content:center;font-size:16px;font-weight:700}
+  .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;
+    padding:6px 6px 6px 16px;font-size:12.5px;font-weight:600;color:#fff;width:max-content}
+  .pill .arrow{width:26px;height:26px;font-size:13px}
+
+  .foot{display:flex;align-items:center;justify-content:space-between}
+
+  /* ====== background treatments per post ====== */
+  /* radial spotlight (mono) */
+  .bg-spot{background:radial-gradient(120% 90% at 50% 18%, #1a1c1e 0%, #0a0b0c 46%, #000 100%)}
+  /* faint green wash, very restrained */
+  .bg-greenwash{background:radial-gradient(90% 70% at 80% 12%, rgba(187,255,44,.16), transparent 55%), #000}
+  .bg-greenwash-b{background:radial-gradient(80% 70% at 50% 110%, rgba(187,255,44,.14), transparent 55%), #060706}
+  .bg-panel{background:linear-gradient(180deg,#0e0f10,#000)}
+  .bg-flat{background:#000}
+
+  /* isometric cube motif (SVG strokes) */
+  .iso{position:absolute;z-index:1;opacity:.9}
+  .coin-row{display:flex;gap:10px;flex-wrap:wrap}
+  .coin{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;
+    justify-content:center;font-weight:700;font-size:15px;color:#dcdedb;background:#0c0d0e}
+  .coin.lime{border-color:rgba(187,255,44,.5);color:var(--neon)}
+
+  .tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;margin-bottom:auto}
+  .tile{border:1px solid var(--line-soft);border-radius:12px;padding:14px;background:#0a0b0c}
+  .tile .sym{font-size:18px;font-weight:800}
+  .tile .nm{font-size:10.5px;color:var(--grey);margin-top:3px;font-family:var(--mono);letter-spacing:.08em}
+
+  .big-pct{font-weight:900;font-size:clamp(54px,8vw,86px);line-height:.9;letter-spacing:-.03em}
+  .big-pct .u{font-size:.4em;color:var(--grey);font-weight:700;margin-left:6px}
+
+  .stat-line{display:flex;justify-content:space-between;font-size:12px;color:var(--grey);
+    border-top:1px solid var(--line-soft);padding:9px 0}
+  .stat-line b{color:#fff;font-weight:600}
+
+  .note{max-width:1140px;margin:40px auto 0;font-family:var(--mono);font-size:11px;color:var(--grey-2);
+    line-height:1.8;letter-spacing:.04em;text-align:center}
+</style>
+</head>
+<body>
+  <div style="position:fixed;top:0;left:0;right:0;z-index:200;background:#BBFF2C;color:#0a1200;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-align:center;padding:6px 12px;font-weight:700">UNOFFICIAL CONCEPT · independent design study, not affiliated with or endorsed by OKX</div>
+
+  <div class="board-head">
+    <div class="l">
+      <div class="kick">Social Campaign · Instagram 4:5</div>
+      <h1>OKX Singapore feed grid</h1>
+    </div>
+    <div class="r">
+      <div><b>Palette</b> &nbsp; #000 · #FFF · #BBFF2C (accent)</div>
+      <div><b>Type</b> &nbsp; Archivo · Space Mono</div>
+      <div><b>Handle</b> &nbsp; @okx.sg</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1 · BRAND / LAUNCH -->
+    <div class="post">
+      <div class="bg bg-spot"></div>
+      <svg class="iso" width="240" height="240" viewBox="0 0 240 240" style="right:-30px;bottom:-20px" fill="none">
+        <g stroke="rgba(255,255,255,.16)" stroke-width="1.4">
+          <path d="M120 40 L180 74 L180 142 L120 176 L60 142 L60 74 Z"/>
+          <path d="M120 40 L120 108 M120 108 L180 74 M120 108 L60 74"/>
+        </g>
+        <path d="M120 108 L150 91 L150 125 L120 142 Z" fill="rgba(187,255,44,.18)"/>
+      </svg>
+      <div class="brandrow">
+        <span class="okx-wm" style="display:inline-flex;align-items:center;gap:.34em;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;line-height:1;letter-spacing:.02em;color:#fff"><span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em"><i style="background:currentColor;border-radius:2px"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px"></i></span>OKX</span>
+        <span class="handle">@okx.sg</span>
+      </div>
+      <div>
+        <div class="headline h-xl">Singapore's new<br>favorite crypto<br><span class="hl">exchange.</span></div>
+        <div class="sub">Built in Singapore, for Singapore. A design concept.</div>
+      </div>
+      <div class="foot">
+        <span class="ticks">BUY <span class="dot">·</span> TRADE <span class="dot">·</span> EARN</span>
+        <span class="arrow">↗</span>
+      </div>
+    </div>
+
+    <!-- 2 · BUY IN SGD -->
+    <div class="post">
+      <div class="bg bg-panel"></div>
+      <div class="brandrow">
+        <span class="okx-wm" style="display:inline-flex;align-items:center;gap:.34em;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;line-height:1;letter-spacing:.02em;color:#fff"><span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em"><i style="background:currentColor;border-radius:2px"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px"></i></span>OKX</span>
+        <span class="handle">@okx.sg</span>
+      </div>
+      <div>
+        <div class="headline h-lg">Buy Bitcoin in<br>SGD, in seconds.</div>
+        <div class="sub">Top up with Singapore dollars and own crypto instantly. What you see is what you get.</div>
+        <div class="coin-row" style="margin-top:20px">
+          <div class="coin lime">฿</div>
+          <div class="coin">Ξ</div>
+          <div class="coin">◎</div>
+          <div class="coin">✕</div>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="pill">Buy now <span class="arrow">↗</span></span>
+        <span class="ticks">SGD</span>
+      </div>
+    </div>
+
+    <!-- 3 · SECURITY -->
+    <div class="post">
+      <div class="bg bg-spot"></div>
+      <svg class="iso" width="200" height="200" viewBox="0 0 200 200" style="right:-10px;top:50px;opacity:.8" fill="none">
+        <rect x="60" y="58" width="84" height="100" rx="10" stroke="rgba(255,255,255,.18)" stroke-width="1.4"/>
+        <path d="M78 58 V42 a22 22 0 0 1 44 0 V58" stroke="rgba(255,255,255,.18)" stroke-width="1.4"/>
+        <circle cx="102" cy="104" r="9" fill="rgba(187,255,44,.5)"/>
+        <rect x="98" y="110" width="8" height="22" rx="3" fill="rgba(187,255,44,.5)"/>
+      </svg>
+      <div class="brandrow">
+        <span class="okx-wm" style="display:inline-flex;align-items:center;gap:.34em;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;line-height:1;letter-spacing:.02em;color:#fff"><span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em"><i style="background:currentColor;border-radius:2px"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px"></i></span>OKX</span>
+        <span class="handle">@okx.sg</span>
+      </div>
+      <div>
+        <div class="headline h-lg">Security beyond<br>the basics.</div>
+        <div class="sub">Your assets, protected by institution-grade safeguards and verifiable reserves.</div>
+      </div>
+      <div class="foot">
+        <span class="ticks">PROTECTED <span class="dot">·</span> 24/7</span>
+        <span class="arrow">↗</span>
+      </div>
+    </div>
+
+    <!-- 4 · EDUCATION / WHICH CRYPTO -->
+    <div class="post">
+      <div class="bg bg-flat"></div>
+      <div class="brandrow">
+        <span class="okx-wm" style="display:inline-flex;align-items:center;gap:.34em;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;line-height:1;letter-spacing:.02em;color:#fff"><span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em"><i style="background:currentColor;border-radius:2px"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px"></i></span>OKX</span>
+        <span class="handle">@okx.sg</span>
+      </div>
+      <div style="margin:auto 0">
+        <div class="headline h-xl">Which crypto<br>should you<br>actually buy?</div>
+        <div class="sub">Not the loudest. The one with fundamentals. A 60-second guide.</div>
+      </div>
+      <div class="foot">
+        <span class="pill">Read the guide <span class="arrow">↗</span></span>
+        <span class="ticks">LEARN</span>
+      </div>
+    </div>
+
+    <!-- 5 · ECOSYSTEM / SUPPORTED COINS -->
+    <div class="post">
+      <div class="bg bg-panel"></div>
+      <div class="brandrow">
+        <span class="okx-wm" style="display:inline-flex;align-items:center;gap:.34em;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;line-height:1;letter-spacing:.02em;color:#fff"><span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em"><i style="background:currentColor;border-radius:2px"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px"></i></span>OKX</span>
+        <span class="handle">@okx.sg</span>
+      </div>
+      <div class="headline h-md" style="margin-top:18px;margin-bottom:4px">Master the<br>crypto ecosystem.</div>
+      <div class="tile-grid">
+        <div class="tile"><div class="sym">BTC</div><div class="nm">Bitcoin</div></div>
+        <div class="tile"><div class="sym">ETH</div><div class="nm">Ethereum</div></div>
+        <div class="tile"><div class="sym" style="color:var(--neon)">XRP</div><div class="nm">Ripple</div></div>
+        <div class="tile"><div class="sym">USDT</div><div class="nm">Tether</div></div>
+      </div>
+      <div class="foot">
+        <span class="ticks">300+ TOKENS</span>
+        <span class="arrow">↗</span>
+      </div>
+    </div>
+
+    <!-- 6 · PAYNOW FUNDING -->
+    <div class="post">
+      <div class="bg bg-greenwash-b"></div>
+      <div class="brandrow">
+        <span class="okx-wm" style="display:inline-flex;align-items:center;gap:.34em;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;line-height:1;letter-spacing:.02em;color:#fff"><span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em"><i style="background:currentColor;border-radius:2px"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px"></i></span>OKX</span>
+        <span class="handle">@okx.sg</span>
+      </div>
+      <div style="margin:auto 0">
+        <div class="headline h-lg">Fund instantly<br>with <span class="hl">PayNow.</span></div>
+        <div class="sub">Zero fees. Money in, ready to trade the moment you hit send.</div>
+      </div>
+      <div class="foot">
+        <span class="ticks">INSTANT <span class="dot">·</span> NO FEE</span>
+        <span class="arrow">↗</span>
+      </div>
+    </div>
+
+    <!-- 7 · VERIFY / SINGPASS -->
+    <div class="post">
+      <div class="bg bg-flat"></div>
+      <svg class="iso" width="220" height="220" viewBox="0 0 220 220" style="right:-26px;bottom:-26px;opacity:.85" fill="none">
+        <g stroke="rgba(255,255,255,.14)" stroke-width="1.4">
+          <rect x="58" y="70" width="104" height="80" rx="10"/>
+          <circle cx="92" cy="100" r="13"/>
+          <path d="M74 132 q18 -20 36 0"/>
+          <path d="M124 92 H150 M124 106 H146 M124 120 H150"/>
+        </g>
+      </svg>
+      <div class="brandrow">
+        <span class="okx-wm" style="display:inline-flex;align-items:center;gap:.34em;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;line-height:1;letter-spacing:.02em;color:#fff"><span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em"><i style="background:currentColor;border-radius:2px"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px"></i></span>OKX</span>
+        <span class="handle">@okx.sg</span>
+      </div>
+      <div>
+        <div class="headline h-lg">Verified in<br>2 minutes.</div>
+        <div class="sub">Sign up with Singpass, or Passport, or NRIC. Whatever's within reach.</div>
+      </div>
+      <div class="foot">
+        <span class="pill">Get started <span class="arrow">↗</span></span>
+        <span class="ticks">SINGPASS</span>
+      </div>
+    </div>
+
+    <!-- 8 · PROOF OF RESERVES -->
+    <div class="post">
+      <div class="bg bg-spot"></div>
+      <div class="brandrow">
+        <span class="okx-wm" style="display:inline-flex;align-items:center;gap:.34em;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;line-height:1;letter-spacing:.02em;color:#fff"><span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em"><i style="background:currentColor;border-radius:2px"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px"></i></span>OKX</span>
+        <span class="handle">@okx.sg</span>
+      </div>
+      <div style="margin:auto 0 0">
+        <div class="ticks" style="margin-bottom:10px">BTC RESERVE RATIO · ILLUSTRATIVE</div>
+        <div class="big-pct">105<span class="u">%</span></div>
+        <div class="sub" style="margin-top:14px">Backed in full, and then some. Verify it yourself, any time.</div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="stat-line"><span>ETH reserve</span><b>102%</b></div>
+        <div class="stat-line"><span>USDT reserve</span><b>100%</b></div>
+        <div class="foot" style="margin-top:14px">
+          <span class="ticks">PROOF OF RESERVES</span>
+          <span class="arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 · CTA / CLOSE -->
+    <div class="post">
+      <div class="bg bg-greenwash"></div>
+      <svg class="iso" width="260" height="260" viewBox="0 0 260 260" style="left:-40px;bottom:-50px;opacity:.5" fill="none">
+        <g stroke="rgba(255,255,255,.14)" stroke-width="1.4">
+          <path d="M70 60 L120 88 L120 146 L70 174 L20 146 L20 88 Z"/>
+          <path d="M70 60 L70 118 M70 118 L120 88 M70 118 L20 88"/>
+        </g>
+      </svg>
+      <div class="brandrow">
+        <span class="okx-wm" style="display:inline-flex;align-items:center;gap:.34em;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:15px;line-height:1;letter-spacing:.02em;color:#fff"><span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em"><i style="background:currentColor;border-radius:2px"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px;opacity:.55"></i><i style="background:currentColor;border-radius:2px"></i></span>OKX</span>
+        <span class="handle">@okx.sg</span>
+      </div>
+      <div style="margin:auto 0">
+        <div class="headline h-xl">Your crypto<br>starts here.</div>
+        <div class="sub">Download OKX and make your first trade in minutes.</div>
+      </div>
+      <div class="foot">
+        <span class="pill" style="border-color:rgba(187,255,44,.45)">Download the app <span class="arrow">↗</span></span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    Independent concept design study · not affiliated with or endorsed by OKX · OKX name &amp; logo are trademarks of their owner<br>
+    Reserve figures and "Licensed by MAS" are placeholders, verify before any public use
+  </div>
+
+</body>
+</html>

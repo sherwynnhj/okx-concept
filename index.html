@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKX Singapore Concept Study · Sherwyn Ng</title>
+<meta name="description" content="An independent design concept for a Singapore-first OKX experience. Not affiliated with OKX." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--neon:#BBFF2C;--ink:#000;--panel:#0c0d0e;--line:rgba(255,255,255,.1);--grey:#9aa39a;--grey2:#5d5f5d;--maxw:880px;
+    --d:"Bricolage Grotesque",system-ui,sans-serif;--b:"Hanken Grotesk",system-ui,sans-serif;--m:"Space Mono",monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:#fff;font-family:var(--b);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .banner{background:var(--neon);color:#0a1200;font-family:var(--m);font-size:11.5px;letter-spacing:.06em;text-align:center;padding:7px 12px;font-weight:700}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .wm{font-family:var(--d);display:inline-flex;align-items:center;gap:.34em;font-weight:900;font-size:22px;letter-spacing:.02em}
+  .wm .g{display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:.78em;height:.78em}
+  .wm .g i{background:currentColor;border-radius:2px}
+  .wm .g i:nth-child(2),.wm .g i:nth-child(3){opacity:.55}
+
+  header{padding:46px 0 10px}
+  .topbar{display:flex;align-items:center;justify-content:space-between}
+  .topbar .by{font-family:var(--m);font-size:12px;color:var(--grey)}
+  .hero{padding:70px 0 54px;border-bottom:1px solid var(--line)}
+  .kick{font-family:var(--m);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--neon);margin-bottom:20px}
+  h1{font-family:var(--d);font-weight:800;font-size:clamp(34px,6vw,66px);line-height:1.02;letter-spacing:-.02em;max-width:15ch}
+  h1 .hl{color:var(--neon)}
+  .lede{color:var(--grey);font-size:clamp(16px,2vw,20px);margin-top:24px;max-width:60ch}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-family:var(--m);font-size:12.5px;color:var(--grey)}
+  .meta b{color:#fff;font-weight:700}
+
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+  .btn{font-family:var(--d);font-weight:700;font-size:15px;border:none;border-radius:999px;padding:14px 28px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .12s,box-shadow .2s,background .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-neon{background:var(--neon);color:#0a1200}
+  .btn-neon:hover{box-shadow:0 0 30px rgba(187,255,44,.5)}
+  .btn-ghost{background:transparent;color:#eaffce;border:1px solid rgba(187,255,44,.4)}
+  .btn-ghost:hover{background:rgba(187,255,44,.1)}
+
+  section.blk{padding:60px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:var(--d);font-weight:800;font-size:clamp(22px,3.4vw,34px);letter-spacing:-.01em;margin-bottom:8px}
+  .blk p{color:#d6d8d4;max-width:64ch;margin-top:14px}
+  .blk p.small{color:var(--grey);font-size:15px}
+  ul.clean{list-style:none;margin-top:20px;display:grid;gap:14px}
+  ul.clean li{padding-left:26px;position:relative;color:#d6d8d4;max-width:64ch}
+  ul.clean li::before{content:"";position:absolute;left:0;top:10px;width:11px;height:11px;border-radius:3px;background:var(--neon)}
+  ul.clean li b{color:#fff}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  @media(max-width:620px){.cards{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);transition:transform .3s,border-color .3s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(187,255,44,.4)}
+  .card .top{height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .card.c1 .top{background:radial-gradient(120% 100% at 50% 20%,#1a1c1e,#000)}
+  .card.c2 .top{background:radial-gradient(100% 100% at 70% 10%,rgba(187,255,44,.16),transparent 55%),#0a0b0c}
+  .card .top .tag{font-family:var(--m);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+  .card .top .wm{position:absolute;opacity:.9}
+  .card .bd{padding:18px 20px 22px}
+  .card .bd h3{font-family:var(--d);font-size:18px;font-weight:700}
+  .card .bd p{font-size:13.5px;color:var(--grey);margin-top:6px}
+  .card .bd .go{margin-top:14px;font-family:var(--m);font-size:12px;letter-spacing:.1em;color:var(--neon)}
+
+  .stack{display:grid;gap:8px;margin-top:18px}
+  .stack a{font-family:var(--m);font-size:13px;color:var(--grey);text-decoration:none}
+  .stack a:hover{color:var(--neon)}
+
+  footer{padding:40px 0 70px}
+  footer .note{font-family:var(--m);font-size:11.5px;color:var(--grey2);line-height:1.9;letter-spacing:.03em}
+</style>
+</head>
+<body>
+  <div class="banner">UNOFFICIAL CONCEPT · independent design study, not affiliated with or endorsed by OKX</div>
+
+  <header>
+    <div class="wrap topbar">
+      <span class="wm"><span class="g"><i></i><i></i><i></i><i></i></span>OKX</span>
+      <span class="by">Concept study · Sherwyn Ng</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="kick">Self-initiated concept · Brand &amp; product · 2026</div>
+      <h1>A Singapore-first <span class="hl">OKX</span>, reimagined.</h1>
+      <p class="lede">An independent design exploration: what a localized OKX onboarding and brand experience could feel like for the Singapore market, spanning a loading moment, a full landing page, and a social campaign system.</p>
+      <div class="meta">
+        <span><b>Role</b> &nbsp;Design + build</span>
+        <span><b>Scope</b> &nbsp;Landing page · Social grid · Motion</span>
+        <span><b>Stack</b> &nbsp;HTML · CSS · Three.js</span>
+        <span><b>Type</b> &nbsp;Unofficial concept</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-neon" href="./landing.html">View the landing page →</a>
+        <a class="btn btn-ghost" href="./social.html">View the social grid →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="blk">
+    <div class="wrap">
+      <h2>The brief I set myself</h2>
+      <p>OKX entered Singapore with a bold, monochrome "challenger" brand. I wanted to test how that identity could stretch into a market-specific acquisition flow while keeping the discipline of the global brand, speaking to local rails (PayNow, Singpass, SGD) that a Singaporean user actually recognizes.</p>
+      <p class="small">No brief was given by OKX. This is self-directed work to explore the brand and demonstrate how I think about product, motion, and restraint.</p>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <h2>Design decisions</h2>
+      <ul class="clean">
+        <li><b>Why neon green, not just black and white.</b> OKX's brand and social feed lean almost entirely monochrome and human-centric. Pure black-and-white is elegant but easy to scroll past. The neon green is already used inside the OKX app interface, so carrying it into the marketing makes the brand more instantly recognizable while keeping unity between product and communications. I treated it as a scalpel, not a paint roller: accents on CTAs and the occasional highlighted word, never a wash. Most surfaces stay black-and-white.</li>
+        <li><b>A grid built to intertwine with their feed.</b> OKX's real Instagram is monochrome and human-centric (athletes, founders, portraits). Rather than fight that, the 9-post grid is designed to slot into the same black-and-white system and introduce the neon green as the connective accent, so the posts feel native to the existing feed while making the brand more recognizable and unified across product and social.</li>
+        <li><b>The block as a system.</b> OKX's mark is geometric blocks, so I built a 3D cube cluster as the hero centerpiece. Metallic cubes reflect a green-tinted environment, floating and reacting to the cursor, and the same block motif recurs across the social posts.</li>
+        <li><b>A loading moment with intent.</b> The entry sequence opens on an animated gradient and mark, then hands off to the hero, a beat that sets tone before content.</li>
+        <li><b>Local proof points.</b> SGD funding, PayNow, Singpass verification and Proof-of-Reserves are framed as the value props, mapped to real in-app flows.</li>
+        <li><b>The mark is a placeholder, on purpose.</b> The wordmark throughout is a neutral stand-in, not a redesign. This is product and marketing concept work; OKX's real logo and brand identity are deliberately left untouched. The point is the system around the brand, not the brand itself.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <h2>The work</h2>
+      <div class="cards">
+        <a class="card c1" href="./landing.html">
+          <div class="top"><span class="wm" style="font-size:30px"><span class="g"><i></i><i></i><i></i><i></i></span>OKX</span></div>
+          <div class="bd"><h3>Landing page</h3><p>Loading sequence, animated 3D hero, localized feature sections, Proof-of-Reserves, FAQ, footer.</p><div class="go">OPEN DEMO →</div></div>
+        </a>
+        <a class="card c2" href="./social.html">
+          <div class="top"><span class="tag">9-post feed · 4:5</span></div>
+          <div class="bd"><h3>Social campaign grid</h3><p>A 9-post system built to slot into OKX's monochrome, human-centric feed, using neon green as the connective accent.</p><div class="go">OPEN DEMO →</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <h2>Notes on craft</h2>
+      <p>Everything is hand-built and self-contained, with no page builder and no template. The hero is real-time WebGL (Three.js); the iridescence comes from a procedurally-painted environment map the metallic cubes reflect, so recoloring the whole scene is a single palette change. Motion is CPU-friendly: the 3D render pauses when scrolled offscreen, and scroll reveals use IntersectionObserver.</p>
+      <div class="stack">
+        <a href="./landing.html">→ landing.html</a>
+        <a href="./social.html">→ social.html</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p class="note">
+        This is an independent concept design study created for portfolio purposes. It is not affiliated with, authorized by, or endorsed by OKX.<br>
+        "OKX" and the OKX logo are trademarks of their respective owner. The wordmark shown is a neutral placeholder so the concept can stand on its own. This project is a product and marketing exploration, not a logo redesign or rebrand proposal; OKX's existing brand identity is untouched.<br>
+        Figures such as reserve ratios and any regulatory references are illustrative placeholders and do not represent real OKX data.<br>
+        © 2026 Sherwyn Ng.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
